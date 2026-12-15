@@ -41,6 +41,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* El atributo hidden debe ganar a cualquier display de autor. */
+[hidden] { display: none !important; }
+
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
