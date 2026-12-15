@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portal · LinguaBridge Academy</title>
+  <meta name="description" content="Portal de estudiantes, profesores y administración de LinguaBridge Academy.">
+  <meta name="theme-color" content="#0e4d3a">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app-body">
+  <div id="app-loader" class="app-loader" role="status" aria-live="polite">
+    <span class="loader-brand" aria-hidden="true">lb</span>
+    <span class="spinner"></span>
+    <p>Cargando tu academia…</p>
+  </div>
+
+  <div id="app-root" hidden></div>
+
+  <noscript>
+    <style>#app-loader { display: none; }</style>
+    <div class="noscript">Este portal necesita JavaScript. Actívalo para continuar.</div>
+  </noscript>
+
+  <script type="module" src="js/app/main.js"></script>
+</body>
+</html>

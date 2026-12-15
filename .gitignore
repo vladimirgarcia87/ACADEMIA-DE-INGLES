@@ -1,0 +1,18 @@
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+supabase/.env
+supabase/.env.*
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Herramientas
+node_modules/
+supabase/.temp/
+supabase/.branches/
+.vercel/
+*.log
