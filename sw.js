@@ -1,5 +1,5 @@
 // Service worker propio: caché versionada, sin frameworks.
-const VERSION = "linguabridge-v1";
+const VERSION = "linguabridge-v2";
 const RUNTIME = "linguabridge-runtime-v1";
 
 const APP_SHELL = [

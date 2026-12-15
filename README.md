@@ -4,6 +4,17 @@
 
 > Sitio público + portal privado para alumnos, profesores y administración. De A1 a C2.
 
+## Despliegue actual
+
+| Servicio | Ubicación |
+|---|---|
+| Web (Vercel) | https://academia-de-ingles-flax.vercel.app |
+| Supabase | Proyecto `ACADEMIA-DE-INGLES` · `tkxjufwcuahxqvcwxiah` · us-east-1 |
+| GitHub | https://github.com/vladimirgarcia87/ACADEMIA-DE-INGLES |
+| Administrador | `vladimir.garcia87@gmail.com` (perfil con rol `admin`) |
+
+> Las Edge Functions y Stripe quedan pendientes de configurar con las claves del proyecto (ver secciones 4.3 y 4.4).
+
 ---
 
 ## 1. Qué incluye
