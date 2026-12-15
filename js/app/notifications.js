@@ -110,18 +110,24 @@ export function initNotifications({ root, profile }) {
     .eq("is_read", false)
     .then(({ count }) => { if (dot) dot.hidden = !count; });
 
-  channel = supabase
-    .channel(`notifications-${profile.id}`)
-    .on("postgres_changes", {
-      event: "INSERT",
-      schema: "public",
-      table: "notifications",
-      filter: `user_id=eq.${profile.id}`,
-    }, () => {
-      if (dot) dot.hidden = false;
-      if (!panel.hidden) load();
-    })
-    .subscribe();
+  try {
+    channel = supabase
+      .channel(`notifications-${profile.id}-${Date.now()}`)
+      .on("postgres_changes", {
+        event: "INSERT",
+        schema: "public",
+        table: "notifications",
+        filter: `user_id=eq.${profile.id}`,
+      }, () => {
+        if (dot) dot.hidden = false;
+        if (!panel.hidden) load();
+      })
+      .subscribe();
+  } catch (error) {
+    // Realtime es opcional: si falla, el portal sigue funcionando.
+    console.warn("Realtime de notificaciones no disponible:", error);
+    channel = null;
+  }
 
   return () => {
     if (channel) supabase.removeChannel(channel);

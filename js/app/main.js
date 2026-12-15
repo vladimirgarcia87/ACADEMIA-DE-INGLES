@@ -1,5 +1,5 @@
 import { supabase, isConfigured } from "../lib/supabase.js";
-import { icon } from "../lib/ui.js";
+import { icon, toast } from "../lib/ui.js";
 import { registerPWA } from "../pwa.js";
 import { renderAuth } from "./auth.js";
 import { renderShell } from "./shell.js";
@@ -12,6 +12,7 @@ let profile = null;
 let router = null;
 let destroyShell = null;
 let recovering = false;
+let entering = false;
 
 const AUTH_HASHES = ["#/registro", "#/login", "#/recuperar", "#/nueva-clave"];
 
@@ -61,17 +62,25 @@ function teardown() {
 }
 
 async function enterApp(session) {
+  if (entering) return;
   if (!recovering && profile && root.querySelector(".app-shell")) return;
 
+  entering = true;
   if (loader) loader.hidden = false;
   root.hidden = true;
 
   try {
-    const { data, error } = await supabase
+    const profileQuery = supabase
       .from("profiles")
       .select("*")
       .eq("id", session.user.id)
       .maybeSingle();
+
+    const timeout = new Promise((_, reject) => {
+      setTimeout(() => reject(new Error("La conexión con la academia tardó demasiado. Revisa tu internet y vuelve a intentarlo.")), 15000);
+    });
+
+    const { data, error } = await Promise.race([profileQuery, timeout]);
 
     if (error) throw error;
 
@@ -119,12 +128,21 @@ async function enterApp(session) {
       refreshProfile,
     });
   } catch (error) {
+    console.error(error);
     if (loader) loader.hidden = true;
     root.hidden = false;
-    renderAuth(root, {
-      mode: "login",
-      message: `No se pudo cargar tu perfil: ${error.message ?? "error inesperado"}`,
-    });
+
+    // Si ya hay un portal montado, no lo destruimos por un fallo secundario.
+    if (root.querySelector(".app-shell")) {
+      toast(error.message ?? "Ocurrió un error inesperado", "error");
+    } else {
+      renderAuth(root, {
+        mode: "login",
+        message: `No se pudo cargar tu perfil: ${error.message ?? "error inesperado"}`,
+      });
+    }
+  } finally {
+    entering = false;
   }
 }
 

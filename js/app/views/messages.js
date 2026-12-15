@@ -149,15 +149,20 @@ export default async function messages(root, ctx) {
       await loadMessages();
     });
 
-    channel = supabase
-      .channel(`group-chat-${group.id}`)
-      .on("postgres_changes", {
-        event: "INSERT",
-        schema: "public",
-        table: "messages",
-        filter: `group_id=eq.${group.id}`,
-      }, () => loadMessages())
-      .subscribe();
+    try {
+      channel = supabase
+        .channel(`group-chat-${group.id}-${Date.now()}`)
+        .on("postgres_changes", {
+          event: "INSERT",
+          schema: "public",
+          table: "messages",
+          filter: `group_id=eq.${group.id}`,
+        }, () => loadMessages())
+        .subscribe();
+    } catch (error) {
+      console.warn("Realtime del chat no disponible:", error);
+      channel = null;
+    }
   }
 
   root.querySelectorAll(".conversation").forEach((button) => {
