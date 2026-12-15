@@ -7,7 +7,7 @@ export const SUPABASE_URL = "https://tkxjufwcuahxqvcwxiah.supabase.co";
 export const SUPABASE_ANON_KEY = "sb_publishable_3P1CwoeKaEwqtSwz_Op8Aw_5jL7rT0e";
 
 // Opcional: clave pública VAPID para notificaciones push.
-export const VAPID_PUBLIC_KEY = "";
+export const VAPID_PUBLIC_KEY = "BFfE81rZEnzzdU5-fW1OporY4UCf2_lnxGS4xRLVC4BNu4RDPWYq5mZzzERoDNTmJhy8Y0Pp2yuNEfSMTvzObek";
 
 export const ACADEMY = {
   name: "LinguaBridge Academy",
