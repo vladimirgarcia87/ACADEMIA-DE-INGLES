@@ -20,7 +20,7 @@ export default async function adminPayments(root, ctx) {
     table: "invoices",
     title: "Facturas y pagos",
     subtitle: "Emite facturas, registra pagos y concilia con Stripe.",
-    select: "*, student:profiles(full_name,email)",
+    select: "*, student:profiles!invoices_student_id_fkey(full_name,email)",
     order: { column: "issued_at", ascending: false },
     filter: {
       column: "status",
@@ -118,7 +118,7 @@ export default async function adminPayments(root, ctx) {
     table: "payments",
     title: "Pagos recibidos",
     subtitle: "Historial conciliado de Stripe, efectivo y transferencias.",
-    select: "*, invoice:invoices(number, student:profiles(full_name))",
+    select: "*, invoice:invoices(number, student:profiles!invoices_student_id_fkey(full_name))",
     order: { column: "created_at", ascending: false },
     columns: [
       { key: "created_at", label: "Fecha", render: (row) => date(row.created_at) },
